@@ -1,0 +1,788 @@
+/* ==========================================
+   GOGODAA - Responsive Master CSS
+========================================== */
+
+:root {
+    --primary: #1B3022;
+    --accent: #D48166;
+    --bg: #FDFCF9;
+    --text: #2D2D2D;
+    --serif: 'Playfair Display', serif;
+    --sans: 'Poppins', sans-serif;
+    --shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden; /* กันจอสั่นหรือเลื่อนซ้ายขวาในมือถือ */
+}
+
+/* --- Container ควบคุมความกว้าง --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px; /* เว้นขอบกันตัวหนังสือติดขอบจอในมือถือ */
+}
+
+/* --- Navigation (Responsive) --- */
+header {
+    padding: 20px 0;
+    width: 100%;
+    z-index: 1000;
+    position: absolute;
+}
+
+body.inner-page header {
+    position: sticky;
+    background: #fff;
+    box-shadow: var(--shadow);
+}
+
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+    text-decoration: none;
+}
+
+body.inner-page .logo { color: var(--primary); }
+
+.nav-menu { display: flex; gap: 25px; }
+.nav-menu a { color: #fff; text-decoration: none; font-size: 0.9rem; }
+body.inner-page .nav-menu a { color: var(--text); }
+
+.book-btn {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+/* --- Hero (Responsive Font) --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    position: relative;
+}
+
+/* --- ปรับแต่งปุ่ม Hero ให้ดูแพงขึ้น --- */
+.hero-btn {
+    display: inline-block;
+    background-color: var(--accent); /* สีส้มอิฐที่ตั้งไว้ */
+    color: #fff !important;
+    padding: 18px 45px;
+    border-radius: 50px; /* ทรงมนสวยๆ */
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-top: 30px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 25px rgba(214, 129, 102, 0.3); /* เงาฟุ้งๆ สีเดียวกับปุ่ม */
+    border: 2px solid var(--accent);
+}
+
+.hero-btn:hover {
+    transform: translateY(-5px) scale(1.05); /* ลอยขึ้นและขยายขึ้นนิดนึง */
+    background-color: transparent; /* เปลี่ยนเป็นปุ่มโปร่งแสง */
+    color: #fff !important;
+    box-shadow: 0 15px 35px rgba(214, 129, 102, 0.5);
+}
+
+.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.4); z-index: -1; }
+
+.hero-content h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 8vw, 4.5rem); /* ปรับขนาดอัตโนมัติตามจอ */
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.small-hero h1{
+    font-size:clamp(3rem,7vw,6rem);
+}
+
+.small-hero p{
+    font-size:1.3rem;
+}
+
+/* --- Popular Experiences (Fix เบี้ยว & Responsive Grid) --- */
+.popular { padding: 80px 0; }
+
+.card-container {
+    display: grid;
+    /* ในมือถือจะเป็น 1 คอลัมน์, พอจอใหญ่ขึ้นจะปรับอัตโนมัติ */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.card:hover { transform: translateY(-10px); }
+
+.card-img-wrapper {
+    width: 100%;
+    aspect-ratio: 4 / 3; /* บังคับสัดส่วนรูปให้เท่ากันทุกใบ */
+    overflow: hidden;
+}
+
+.card-img-wrapper img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-body h3 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    margin: 10px 0;
+    min-height: 3.2rem; /* ล็อคความสูงชื่อทัวร์ */
+}
+
+.card-footer {
+    margin-top: auto; /* ดันราคาลงล่างสุด */
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- Animation for Card Hover --- */
+/* --- 1. ปรับ Navbar ให้ดูแพง (Glassmorphism) --- */
+header.scrolled {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(15px); /* พื้นหลังเบลอแบบกระจก */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    padding: 10px 0;
+}
+
+/* --- 2. Card Hover Animation (นุ่มนวลกว่าเดิม) --- */
+.card {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* ใช้ Bezier Curve เพื่อความสมูท */
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.card-img-wrapper img {
+    transition: transform 1.2s ease; /* ซูมช้าๆ ดูหรู */
+}
+
+.card:hover .card-img-wrapper img {
+    transform: scale(1.1);
+}
+
+/* --- 3. ปุ่มที่ดูมีน้ำหนัก (Magnetic Feel) --- */
+.hero-btn, .book-btn-large, .hero-btn-submit {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hero-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 0%; height: 100%;
+    background: rgba(255,255,255,0.1);
+    transition: 0.4s;
+    z-index: -1;
+}
+
+.hero-btn:hover::before {
+    width: 100%;
+}
+
+/* --- 4. Smooth Fade-in สำหรับเนื้อหา --- */
+[data-aos] {
+    pointer-events: none;
+}
+.aos-animate {
+    pointer-events: auto;
+}
+
+/* --- About Section --- */
+.about-home {
+    padding: 120px 0;
+    background-color: #fff; /* หรือใช้สีครีมอ่อน */
+    text-align: center;
+}
+
+.about-wrapper {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.section-tag {
+    color: var(--accent);
+    letter-spacing: 3px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.about-home h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    line-height: 1.3;
+    color: var(--primary);
+    margin-bottom: 30px;
+}
+
+.about-home p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 45px;
+    line-height: 1.8;
+}
+
+/* --- Footer Section --- */
+footer {
+    background-color: var(--primary); /* สีเขียวเข้ม GOGODAA */
+    color: rgba(255, 255, 255, 0.8);
+    padding: 80px 0 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr; /* แบ่ง 3 คอลัมน์กว้างไม่เท่ากัน */
+    gap: 60px;
+    margin-bottom: 60px;
+}
+
+.footer-brand .logo {
+    color: #fff;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.footer-brand p {
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 1.5rem;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.footer-links h4, .footer-contact h4 {
+    color: #fff;
+    margin-bottom: 25px;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+}
+
+.footer-links a {
+    display: block;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--accent);
+    padding-left: 5px;
+}
+
+.footer-contact p {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-contact i {
+    color: var(--accent);
+    width: 20px;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive Footer */
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr; /* กลายเป็นแนวตั้งในมือถือ */
+        gap: 40px;
+    }
+    .about-home {
+        padding: 80px 0;
+    }
+}
+
+
+/* --- Tour Detail Grid (Responsive) --- */
+.tour-main-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 40px;
+    padding: 60px 0;
+}
+
+/* เพิ่มเติมสำหรับหน้า Tour Detail */
+.tour-hero {
+    height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    position: relative;
+    text-align: center;
+}
+
+.tour-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.3); /* ม่านดำบางๆ ให้ตัวหนังสืออ่านง่าย */
+    z-index: 1;
+}
+
+.tour-hero .hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.tour-tagline {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    color: var(--accent);
+}
+
+/* ปรับระยะห่างของเนื้อหาทัวร์ */
+.tour-details h2 {
+    font-family: var(--serif);
+    margin: 30px 0 15px;
+    font-size: 2rem;
+}
+
+.highlight-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--accent);
+}
+
+.book-btn-large {
+    display: inline-block;
+    background-color: var(--accent); /* สีส้มอิฐที่ตั้งไว้ */
+    color: #fff !important;
+    padding: 18px 45px;
+    border-radius: 50px; /* ทรงมนสวยๆ */
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-top: 30px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 25px rgba(214, 129, 102, 0.3); /* เงาฟุ้งๆ สีเดียวกับปุ่ม */
+    border: 2px solid var(--accent);
+}
+
+/* --- Breakpoints สำหรับมือถือและแท็บเล็ต --- */
+
+/* Tablet (หน้าจอเล็กกว่า 992px) */
+@media (max-width: 992px) {
+    .tour-main-grid {
+        grid-template-columns: 1fr; /* หน้าทัวร์เปลี่ยนเป็นแนวตั้ง */
+    }
+    .booking-sidebar {
+        position: static; /* เลิกค้างที่ขอบหน้าจอ */
+        margin-top: 30px;
+    }
+}
+
+/* Mobile (หน้าจอเล็กกว่า 768px) */
+@media (max-width: 768px) {
+    .nav-menu { display: none; } /* ซ่อนเมนูยาวๆ ในมือถือ */
+    
+    .logo { font-size: 1.2rem; }
+    
+    .hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 40px; /* เพิ่มช่องว่างก่อนถึงปุ่ม */
+    opacity: 0.9;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+.hero-subtitle {
+    display: block;
+    font-weight: 600;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+    color: var(--accent);
+}
+
+    .popular { padding: 50px 0; }
+    
+    .section-title h2 { font-size: 2rem; }
+}
+
+/* --- Booking Page Styles --- */
+.booking-page {
+    padding: 80px 0;
+    background-color: var(--bg-light);
+    min-height: 100vh;
+}
+
+.booking-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 60px;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+}
+
+.booking-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.booking-header h1 {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.booking-header p {
+    color: #777;
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Form Layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    font-family: var(--sans);
+    font-size: 1rem;
+    background-color: #fcfcfc;
+    transition: 0.3s;
+}
+
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background-color: #fff;
+    box-shadow: 0 5px 15px rgba(212, 129, 102, 0.1);
+}
+
+/* Submit Button */
+.hero-btn-submit {
+    width: 100%;
+    background-color: var(--primary);
+    color: #fff;
+    padding: 20px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.4s;
+    margin-top: 20px;
+}
+
+.hero-btn-submit:hover {
+    background-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(214, 129, 102, 0.3);
+}
+
+.form-note {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: #999;
+}
+
+.form-note i {
+    margin-right: 5px;
+    color: var(--accent);
+}
+
+/* Responsive Booking Form */
+@media (max-width: 768px) {
+    .booking-container {
+        padding: 40px 25px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-group.full-width {
+        grid-column: span 1;
+    }
+    .booking-header h1 {
+        font-size: 2rem;
+    }
+}
+
+
+/* --- Floating WhatsApp (จัดตำแหน่งใหม่ให้เป๊ะ) --- */
+.whatsapp {
+    position: fixed;       /* ลอยค้างบนหน้าจอ ไม่เลื่อนตามการ Scroll */
+    bottom: 30px;          /* ห่างจากขอบล่าง 30px */
+    right: 30px;           /* ห่างจากขอบขวา 30px */
+    width: 60px;
+    height: 60px;
+    background-color: #25d366; /* สีเขียว WhatsApp */
+    color: #fff !important;    /* ไอคอนสีขาว */
+    border-radius: 50%;        /* ทรงกลม */
+    display: flex;             /* ใช้ Flexbox เพื่อจัดไอคอนให้อยู่กลางวงกลม */
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* เงาให้ปุ่มดูลอยออกมา */
+    z-index: 9999;             /* สำคัญ: ให้ลอยอยู่เหนือทุก Element ในเว็บ */
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.whatsapp:hover {
+    transform: scale(1.1);     /* ขยายใหญ่ขึ้นนิดนึงเวลาจ่อเมาส์ */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    background-color: #1ebe57; /* เปลี่ยนสีเขียวให้เข้มขึ้นนิดนึง */
+}
+
+
+/* ===========================
+PAGE HEADER
+=========================== */
+
+.page-header{
+
+padding:170px 8% 70px;
+
+background:#0F3A2F;
+
+color:white;
+
+text-align:center;
+
+}
+
+.page-header h1{
+
+font-size:52px;
+
+margin-bottom:20px;
+
+}
+
+.page-header p{
+
+font-size:20px;
+
+opacity:.9;
+
+}
+
+/* ==========================================
+   REVIEWS
+==========================================*/
+
+.small-hero{
+    height:55vh;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    color:#fff;
+}
+
+.hero-image{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+.small-hero .overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    z-index:-1;
+}
+
+.reviews-grid{
+    max-width:1300px;
+    margin:auto;
+    padding:100px 30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+.review-card{
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,.08);
+    transition:.45s ease;
+}
+
+.review-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 25px 50px rgba(0,0,0,.12);
+}
+
+.review-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.review-card:hover img{
+    transform:scale(1.08);
+}
+
+.review-content{
+
+    padding:28px;
+
+}
+
+.review-content h3{
+
+    margin:15px 0;
+
+}
+
+.review-content p{
+
+    color:#666;
+    line-height:1.8;
+    font-style:italic;
+
+}
+
+.review-content h4{
+
+    margin-top:20px;
+    color:#0F3A2F;
+
+}
+
+.stars{
+
+    color:#D8B46A;
+    font-size:18px;
+
+}
+
+
+
+/* WhatsApp Mobile */
+@media (max-width:480px){
+
+    .whatsapp{
+        bottom:20px;
+        right:20px;
+        width:55px;
+        height:55px;
+        font-size:28px;
+    }
+
+}
+@media (max-width: 768px) {
+    .nav-wrapper {
+        justify-content: center; /* จัดโลโก้ให้อยู่กลางจอในมือถือ */
+    }
+    .book-btn {
+        display: none; /* ซ่อนปุ่มจองใน Navbar ของมือถือ เพื่อไม่ให้รกจอ (ลูกค้ากดจองในการ์ดแทน) */
+    }
+}
